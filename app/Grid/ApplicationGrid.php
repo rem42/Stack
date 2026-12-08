@@ -50,6 +50,8 @@ final class ApplicationGrid
                 EnumFilter::create(name: 'status', enumClass: ApplicationStatus::class, field: 'status')
                     ->addFormOption('choice_value', fn (?ApplicationStatus $enum) => $enum?->value)
                     ->addFormOption('choice_label', fn (ApplicationStatus $choice) => ucfirst($choice->value))
+                    // Tabs above the grid, one per status (Sylius Admin UI quick filter).
+                    ->addOption('quick_filter', ['provider' => ApplicationStatusQuickFilterProvider::class])
                     ->setLabel('app.ui.status'),
                 DateFilter::create('submittedAt')
                     ->setLabel('app.ui.submitted_at'),

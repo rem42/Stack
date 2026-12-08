@@ -15,6 +15,7 @@ namespace Tests\Sylius\AdminUi\Integration\DependencyInjection;
 
 use Matthias\SymfonyConfigTest\PhpUnit\ConfigurationTestCaseTrait;
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
+use Sylius\AdminUi\Grid\QuickFilter\QuickFilterProviderInterface;
 use Sylius\AdminUi\Knp\Menu\MenuBuilder;
 use Sylius\AdminUi\Knp\Menu\MenuBuilderInterface;
 use Sylius\AdminUi\Symfony\DependencyInjection\Configuration;
@@ -109,6 +110,18 @@ final class SyliusAdminUiExtensionTest extends AbstractExtensionTestCase
 
         $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.active_filters', 2, new Reference('sylius_admin_ui.grid.page'));
         $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.active_filters', 3, true);
+    }
+
+    public function testItRegistersTheQuickFilterWithItsProviders(): void
+    {
+        $this->load();
+
+        $this->assertContainerBuilderHasServiceDefinitionWithTag('sylius_admin_ui.twig.extension.quick_filter', 'twig.extension');
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('sylius_admin_ui.twig.extension.quick_filter', 2, new Reference('sylius_admin_ui.grid.page'));
+
+        $autoconfigured = $this->container->getAutoconfiguredInstanceof();
+        $this->assertArrayHasKey(QuickFilterProviderInterface::class, $autoconfigured);
+        $this->assertArrayHasKey('sylius_admin_ui.quick_filter_provider', $autoconfigured[QuickFilterProviderInterface::class]->getTags());
     }
 
     protected function getContainerExtensions(): array
