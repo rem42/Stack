@@ -86,6 +86,39 @@ final class ApplicationTest extends WebTestCase
         $this->assertSelectorExists('tr.item:last-child [data-bs-title=Cancel]');
     }
 
+    public function testTheStatusTabsFilterTheApplications(): void
+    {
+        ApplicationFactory::new()
+            ->withStatus(ApplicationStatus::SUBMITTED)
+            ->withTalk(TalkFactory::new()->withTitle('Submitted talk')->create())
+            ->create()
+        ;
+        ApplicationFactory::new()
+            ->withStatus(ApplicationStatus::ACCEPTED)
+            ->withTalk(TalkFactory::new()->withTitle('Accepted talk')->create())
+            ->create()
+        ;
+
+        $crawler = $this->client->request(Request::METHOD_GET, '/admin/applications');
+        $this->assertResponseIsSuccessful();
+
+        $tabs = $crawler->filter('nav[data-test-quick-filter="status"] a');
+        // The provider counts the applications per status: the statuses without any are hidden.
+        $this->assertSame(
+            ['All 2', 'Submitted 1', 'Accepted 1'],
+            $tabs->each(static fn ($tab): string => (string) preg_replace('/\s+/', ' ', trim($tab->text()))),
+        );
+        $this->assertSame('page', $tabs->first()->attr('aria-current'));
+        $this->assertCount(1, $tabs->eq(2)->filter('.status-dot.status-green'));
+
+        $this->client->click($tabs->eq(2)->link());
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('nav[data-test-quick-filter="status"] a[aria-current="page"]:contains("Accepted")');
+        $this->assertSelectorTextContains('tr.item', 'Accepted talk');
+        $this->assertSelectorTextNotContains('table', 'Submitted talk');
+    }
+
     public function testAcceptingApplication(): void
     {
         $talk = TalkFactory::new()->withTitle('My fantastic talk')->create();

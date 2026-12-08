@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Sylius\AdminUi\Twig\Extension\ActiveFiltersExtension;
+use Sylius\AdminUi\Twig\Extension\QuickFilterExtension;
 use Sylius\AdminUi\Twig\Extension\RedirectPathExtension;
 
 return function (ContainerConfigurator $configurator): void {
@@ -33,6 +34,15 @@ return function (ContainerConfigurator $configurator): void {
             service('translator'),
             service('sylius_admin_ui.grid.page'),
             false,
+        ])
+        ->tag(name: 'twig.extension')
+    ;
+
+    $services->set('sylius_admin_ui.twig.extension.quick_filter', QuickFilterExtension::class)
+        ->args([
+            tagged_locator('sylius_admin_ui.quick_filter_provider'),
+            service('translator'),
+            service('sylius_admin_ui.grid.page'),
         ])
         ->tag(name: 'twig.extension')
     ;
