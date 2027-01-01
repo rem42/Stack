@@ -35,8 +35,12 @@ final class ActiveFiltersTest extends KernelTestCase
         $registry = self::getContainer()->get('sylius_twig_hooks.registry.hookables');
         $hookables = $registry->getEnabledFor('sylius_admin.common.index.content.grid');
 
-        self::assertSame(['active_filters', 'filters'], \array_slice(array_map(static fn ($hookable): string => $hookable->name, $hookables), 0, 2));
-        self::assertSame('@SyliusBootstrapAdminUi/shared/crud/index/content/grid/active_filters.html.twig', $hookables[0]->template);
+        $names = array_map(static fn ($hookable): string => $hookable->name, $hookables);
+        $position = array_search('active_filters', $names, true);
+
+        self::assertIsInt($position);
+        self::assertSame('filters', $names[$position + 1] ?? null, 'right above the filters panel');
+        self::assertSame('@SyliusBootstrapAdminUi/shared/crud/index/content/grid/active_filters.html.twig', $hookables[$position]->template);
     }
 
     public function testTheBarListsTheCriteriaEachRemovable(): void

@@ -103,6 +103,7 @@
 
 * [Getting started](admin-ui/getting-started.md)
 * [Active filters](admin-ui/active-filters.md)
+* [Quick filter](admin-ui/quick-filter.md)
 
 ## 🍀 Twig Extra
 

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\AdminUi\Symfony\DependencyInjection;
 
+use Sylius\AdminUi\Grid\QuickFilter\QuickFilterProviderInterface;
 use Sylius\Component\Grid\Definition\Grid;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -29,6 +30,10 @@ final class SyliusAdminUiExtension extends Extension
         );
 
         $loader->load('services.php');
+
+        $container->registerForAutoconfiguration(QuickFilterProviderInterface::class)
+            ->addTag('sylius_admin_ui.quick_filter_provider')
+        ;
 
         $configuration = $this->getConfiguration([], $container);
         $config = $this->processConfiguration($configuration, $configs);
