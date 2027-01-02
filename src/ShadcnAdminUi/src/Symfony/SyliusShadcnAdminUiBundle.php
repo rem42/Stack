@@ -33,7 +33,7 @@ use Symfony\UX\TwigComponent\MountedComponent;
 final class SyliusShadcnAdminUiBundle extends AbstractBundle
 {
     /** Page hooks of sylius/admin-ui that render the "sidebar" hookable. */
-    private const SIDEBAR_HOOKS = [
+    private const array SIDEBAR_HOOKS = [
         'sylius_admin.common.index',
         'sylius_admin.common.show',
         'sylius_admin.common.create',
@@ -43,7 +43,7 @@ final class SyliusShadcnAdminUiBundle extends AbstractBundle
     ];
 
     /** Color themes shipped in assets/styles/themes/: base colors first, then accents. */
-    public const THEMES = ['stone', 'zinc', 'slate', 'blue', 'green', 'orange', 'rose', 'violet'];
+    public const array THEMES = ['stone', 'zinc', 'slate', 'blue', 'green', 'orange', 'rose', 'violet'];
 
     public function getPath(): string
     {

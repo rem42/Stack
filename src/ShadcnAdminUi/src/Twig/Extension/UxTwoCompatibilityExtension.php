@@ -41,16 +41,16 @@ final class UxTwoCompatibilityExtension extends AbstractExtension
     public function getFilters(): array
     {
         return [
-            new TwigFilter('tailwind_classes', [$this, 'classes']),
-            new TwigFilter('html_attr_type', [$this, 'attributeType']),
+            new TwigFilter('tailwind_classes', $this->classes(...)),
+            new TwigFilter('html_attr_type', $this->attributeType(...)),
         ];
     }
 
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('provide', [$this, 'provide']),
-            new TwigFunction('inject', [$this, 'inject']),
+            new TwigFunction('provide', $this->provide(...)),
+            new TwigFunction('inject', $this->inject(...)),
         ];
     }
 

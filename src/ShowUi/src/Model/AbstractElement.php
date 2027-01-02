@@ -243,7 +243,7 @@ abstract class AbstractElement implements ElementInterface
     {
         $option = $this->getOption($key);
 
-        return \is_array($option) ? array_filter($option, '\is_string') : [];
+        return \is_array($option) ? array_filter($option, \is_string(...)) : [];
     }
 
     /**

@@ -22,11 +22,11 @@ use Sylius\TwigHooks\Provider\TemplateConfigurationProviderInterface;
 use Sylius\TwigHooks\Twig\Runtime\HooksRuntime;
 use Twig\Environment as Twig;
 
-final class HookableTemplateRenderer implements SupportableHookableRendererInterface
+final readonly class HookableTemplateRenderer implements SupportableHookableRendererInterface
 {
     public function __construct(
-        private readonly Twig $twig,
-        private readonly TemplateConfigurationProviderInterface $configurationProvider,
+        private Twig $twig,
+        private TemplateConfigurationProviderInterface $configurationProvider,
     ) {
     }
 
@@ -37,7 +37,7 @@ final class HookableTemplateRenderer implements SupportableHookableRendererInter
     {
         if (!$this->supports($hookable)) {
             throw new \InvalidArgumentException(
-                sprintf('Hookable must be the "%s", but "%s" given.', HookableTemplate::class, get_class($hookable)),
+                sprintf('Hookable must be the "%s", but "%s" given.', HookableTemplate::class, $hookable::class),
             );
         }
 

@@ -16,18 +16,18 @@ namespace Sylius\ShowUi\Renderer;
 use Sylius\ShowUi\Exception\TemplateNotFoundException;
 use Sylius\ShowUi\Model\ElementInterface;
 
-final class TemplateResolver implements TemplateResolverInterface
+final readonly class TemplateResolver implements TemplateResolverInterface
 {
-    public const FIELD_ROW = 'field_row';
+    public const string FIELD_ROW = 'field_row';
 
     /** Template of a field whose value is empty (see {@see \Sylius\ShowUi\Model\FieldInterface::isEmpty()}). */
-    public const EMPTY = 'empty';
+    public const string EMPTY = 'empty';
 
     /**
      * @param array<string, string> $templates element type => template
      */
     public function __construct(
-        private readonly array $templates,
+        private array $templates,
     ) {
     }
 

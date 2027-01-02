@@ -24,18 +24,18 @@ namespace Sylius\ShowUi\Model;
  */
 final class Svg
 {
-    private const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+    private const string SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
 
-    private const XLINK_NAMESPACE = 'http://www.w3.org/1999/xlink';
+    private const string XLINK_NAMESPACE = 'http://www.w3.org/1999/xlink';
 
-    private const ELEMENTS = [
+    private const array ELEMENTS = [
         'svg', 'g', 'defs', 'symbol', 'use', 'title', 'desc',
         'path', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'rect',
         'text', 'tspan',
         'linearGradient', 'radialGradient', 'stop', 'clipPath', 'mask',
     ];
 
-    private const ATTRIBUTES = [
+    private const array ATTRIBUTES = [
         'id', 'role', 'aria-hidden', 'aria-label', 'focusable', 'version',
         'viewBox', 'preserveAspectRatio', 'width', 'height', 'transform',
         'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'fx', 'fy', 'dx', 'dy', 'd', 'points', 'pathLength',

@@ -25,15 +25,15 @@ use Sylius\ShowUi\Renderer\TemplateResolverInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Extension\RuntimeExtensionInterface;
 
-final class ShowRuntime implements RuntimeExtensionInterface
+final readonly class ShowRuntime implements RuntimeExtensionInterface
 {
     public function __construct(
-        private readonly ShowFactoryInterface $showFactory,
-        private readonly ShowRendererInterface $renderer,
-        private readonly ValueAccessorInterface $valueAccessor,
-        private readonly LabelGenerator $labelGenerator,
-        private readonly TemplateResolverInterface $templateResolver,
-        private readonly ?UrlGeneratorInterface $urlGenerator = null,
+        private ShowFactoryInterface $showFactory,
+        private ShowRendererInterface $renderer,
+        private ValueAccessorInterface $valueAccessor,
+        private LabelGenerator $labelGenerator,
+        private TemplateResolverInterface $templateResolver,
+        private ?UrlGeneratorInterface $urlGenerator = null,
     ) {
     }
 

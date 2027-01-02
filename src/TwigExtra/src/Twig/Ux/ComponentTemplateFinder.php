@@ -16,13 +16,13 @@ namespace Sylius\TwigExtra\Twig\Ux;
 use Symfony\UX\TwigComponent\ComponentTemplateFinderInterface;
 use Twig\Loader\LoaderInterface;
 
-final class ComponentTemplateFinder implements ComponentTemplateFinderInterface
+final readonly class ComponentTemplateFinder implements ComponentTemplateFinderInterface
 {
     /** @param array<string, string> $anonymousComponentTemplatePrefixes */
     public function __construct(
-        private readonly ComponentTemplateFinderInterface $decorated,
-        private readonly LoaderInterface $loader,
-        private readonly array $anonymousComponentTemplatePrefixes,
+        private ComponentTemplateFinderInterface $decorated,
+        private LoaderInterface $loader,
+        private array $anonymousComponentTemplatePrefixes,
     ) {
     }
 

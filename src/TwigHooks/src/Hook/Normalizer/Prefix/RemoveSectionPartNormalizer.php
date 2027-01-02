@@ -13,12 +13,12 @@ declare(strict_types=1);
 
 namespace Sylius\TwigHooks\Hook\Normalizer\Prefix;
 
-final class RemoveSectionPartNormalizer implements PrefixNormalizerInterface
+final readonly class RemoveSectionPartNormalizer implements PrefixNormalizerInterface
 {
     /**
      * @param non-empty-string|false $separator
      */
-    public function __construct(private readonly string|false $separator)
+    public function __construct(private string|false $separator)
     {
     }
 

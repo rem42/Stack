@@ -200,7 +200,7 @@ final class SortByExtensionTest extends TestCase
 /**
  * @implements \IteratorAggregate<object>
  */
-final class ObjectCollection implements \IteratorAggregate
+final readonly class ObjectCollection implements \IteratorAggregate
 {
     /** @var object[] */
     private array $data;

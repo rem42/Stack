@@ -19,12 +19,12 @@ use Sylius\TwigHooks\Hookable\Renderer\HookableRendererInterface;
 use Sylius\TwigHooks\Profiler\Profile;
 use Symfony\Component\Stopwatch\Stopwatch;
 
-final class HookableProfilerRenderer implements HookableRendererInterface
+final readonly class HookableProfilerRenderer implements HookableRendererInterface
 {
     public function __construct(
-        private readonly HookableRendererInterface $innerRenderer,
-        private readonly ?Profile $profile,
-        private readonly ?Stopwatch $stopwatch,
+        private HookableRendererInterface $innerRenderer,
+        private ?Profile $profile,
+        private ?Stopwatch $stopwatch,
     ) {
     }
 

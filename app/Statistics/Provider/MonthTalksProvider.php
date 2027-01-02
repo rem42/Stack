@@ -15,10 +15,10 @@ namespace App\Statistics\Provider;
 
 use App\Repository\TalkRepository;
 
-final class MonthTalksProvider
+final readonly class MonthTalksProvider
 {
     public function __construct(
-        private readonly TalkRepository $talkRepository,
+        private TalkRepository $talkRepository,
     ) {
     }
 

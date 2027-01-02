@@ -20,12 +20,12 @@ use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 
-final class HookableConditionChecker implements HookableConditionCheckerInterface
+final readonly class HookableConditionChecker implements HookableConditionCheckerInterface
 {
     public function __construct(
-        private readonly ExpressionLanguage $expressionLanguage,
-        private readonly ?AuthorizationCheckerInterface $authorizationChecker = null,
-        private readonly ?TokenStorageInterface $tokenStorage = null,
+        private ExpressionLanguage $expressionLanguage,
+        private ?AuthorizationCheckerInterface $authorizationChecker = null,
+        private ?TokenStorageInterface $tokenStorage = null,
     ) {
     }
 

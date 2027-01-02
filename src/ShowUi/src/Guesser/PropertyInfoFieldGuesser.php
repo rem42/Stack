@@ -24,10 +24,10 @@ use Symfony\Component\PropertyInfo\PropertyTypeExtractorInterface;
 /**
  * Guesses the field from PHP types (property types, PHPDoc...) using symfony/property-info.
  */
-final class PropertyInfoFieldGuesser implements FieldGuesserInterface
+final readonly class PropertyInfoFieldGuesser implements FieldGuesserInterface
 {
     public function __construct(
-        private readonly ?PropertyTypeExtractorInterface $typeExtractor,
+        private ?PropertyTypeExtractorInterface $typeExtractor,
     ) {
     }
 

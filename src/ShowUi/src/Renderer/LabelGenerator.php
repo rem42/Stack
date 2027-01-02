@@ -22,11 +22,11 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * "<prefix><snake_cased_name>" translation key when it exists, else the humanized name ("publishedAt" becomes
  * "Published at").
  */
-final class LabelGenerator
+final readonly class LabelGenerator
 {
     public function __construct(
-        private readonly string $prefix = 'app.ui.',
-        private readonly ?TranslatorInterface $translator = null,
+        private string $prefix = 'app.ui.',
+        private ?TranslatorInterface $translator = null,
     ) {
     }
 

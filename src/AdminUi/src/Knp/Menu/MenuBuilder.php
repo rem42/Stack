@@ -16,9 +16,9 @@ namespace Sylius\AdminUi\Knp\Menu;
 use Knp\Menu\FactoryInterface;
 use Knp\Menu\ItemInterface;
 
-final class MenuBuilder implements MenuBuilderInterface
+final readonly class MenuBuilder implements MenuBuilderInterface
 {
-    public function __construct(private readonly FactoryInterface $factory)
+    public function __construct(private FactoryInterface $factory)
     {
     }
 

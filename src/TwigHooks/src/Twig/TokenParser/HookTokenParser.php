@@ -21,7 +21,7 @@ use Twig\TokenParser\AbstractTokenParser;
 
 final class HookTokenParser extends AbstractTokenParser
 {
-    public const TAG = 'hook';
+    public const string TAG = 'hook';
 
     public function parse(Token $token): Node
     {

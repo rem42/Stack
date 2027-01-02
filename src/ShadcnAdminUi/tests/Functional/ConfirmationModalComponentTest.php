@@ -19,7 +19,7 @@ final class ConfirmationModalComponentTest extends KernelTestCase
 {
     use RendersTwigTrait;
 
-    private const FOOTER_BUTTONS = '[data-slot="alert-dialog-footer"] button';
+    private const string FOOTER_BUTTONS = '[data-slot="alert-dialog-footer"] button';
 
     public function testItOnlyRendersTheCancelButtonByDefault(): void
     {

@@ -22,7 +22,7 @@ final class CopyToClipboardComponentTest extends KernelTestCase
 {
     use RendersTwigTrait;
 
-    private const CONTROLLER = '[data-controller~="admin--copy-to-clipboard"]';
+    private const string CONTROLLER = '[data-controller~="admin--copy-to-clipboard"]';
 
     public function testItRendersWithTheDefaultConfiguration(): void
     {

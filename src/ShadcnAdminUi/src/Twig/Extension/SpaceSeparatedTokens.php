@@ -19,10 +19,10 @@ use Twig\Extra\Html\HtmlAttr\MergeableInterface;
 /**
  * A space-separated list that html_attr() can merge and that ComponentAttributes can cast to a string.
  */
-final class SpaceSeparatedTokens implements AttributeValueInterface, MergeableInterface, \Stringable
+final readonly class SpaceSeparatedTokens implements AttributeValueInterface, MergeableInterface, \Stringable
 {
     /** @var list<string> */
-    private readonly array $tokens;
+    private array $tokens;
 
     /**
      * @param iterable<mixed>|string $value
@@ -63,6 +63,6 @@ final class SpaceSeparatedTokens implements AttributeValueInterface, MergeableIn
 
         $tokens = is_iterable($value) ? [...$value] : [$value];
 
-        return array_values(array_map('strval', array_filter($tokens, static fn (mixed $token): bool => null !== $token && false !== $token)));
+        return array_values(array_map(strval(...), array_filter($tokens, static fn (mixed $token): bool => null !== $token && false !== $token)));
     }
 }

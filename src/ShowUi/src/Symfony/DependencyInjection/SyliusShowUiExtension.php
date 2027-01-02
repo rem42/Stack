@@ -27,7 +27,7 @@ use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 
 final class SyliusShowUiExtension extends Extension implements PrependExtensionInterface
 {
-    public const FIELD_GUESSER_TAG = 'sylius_show_ui.field_guesser';
+    public const string FIELD_GUESSER_TAG = 'sylius_show_ui.field_guesser';
 
     public function load(array $configs, ContainerBuilder $container): void
     {

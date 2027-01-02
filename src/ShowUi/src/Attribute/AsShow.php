@@ -23,7 +23,7 @@ namespace Sylius\ShowUi\Attribute;
  *     }
  */
 #[\Attribute(\Attribute::TARGET_CLASS)]
-final class AsShow
+final readonly class AsShow
 {
     /**
      * @param class-string $resourceClass class (or interface) of the resources this show can display
@@ -31,9 +31,9 @@ final class AsShow
      * @param int          $priority      the show with the highest priority is used when several shows support the same resource
      */
     public function __construct(
-        public readonly string $resourceClass,
-        public readonly ?string $name = null,
-        public readonly int $priority = 0,
+        public string $resourceClass,
+        public ?string $name = null,
+        public int $priority = 0,
     ) {
     }
 }

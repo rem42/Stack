@@ -21,7 +21,7 @@ use Twig\TwigFunction;
 
 final class RedirectPathExtension extends AbstractExtension
 {
-    private const NUMBER_OF_ROUTE_PROPERTIES = 3;
+    private const int NUMBER_OF_ROUTE_PROPERTIES = 3;
 
     public function __construct(
         private readonly RouterInterface $router,
@@ -32,7 +32,7 @@ final class RedirectPathExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_generate_redirect_path', [$this, 'generateRedirectPath']),
+            new TwigFunction('sylius_generate_redirect_path', $this->generateRedirectPath(...)),
         ];
     }
 

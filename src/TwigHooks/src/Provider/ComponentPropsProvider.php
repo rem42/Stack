@@ -18,7 +18,7 @@ use Sylius\TwigHooks\Hookable\Metadata\HookableMetadata;
 use Sylius\TwigHooks\Provider\Exception\InvalidExpressionException;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 
-final class ComponentPropsProvider implements PropsProviderInterface
+final readonly class ComponentPropsProvider implements PropsProviderInterface
 {
     public function __construct(
         private ExpressionLanguage $expressionLanguage,
