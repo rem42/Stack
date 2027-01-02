@@ -20,14 +20,14 @@ use App\Statistics\ValueObject\BusinessActivitySummary;
 use App\Statistics\ValueObject\Statistics;
 use Webmozart\Assert\Assert;
 
-final class StatisticsProvider
+final readonly class StatisticsProvider
 {
     public function __construct(
-        private readonly TalkRepository $talkRepository,
-        private readonly SpeakerRepository $speakerRepository,
-        private readonly ConferenceRepository $conferenceRepository,
-        private readonly DayTalksProvider $dayTalksProvider,
-        private readonly MonthTalksProvider $monthTalksProvider,
+        private TalkRepository $talkRepository,
+        private SpeakerRepository $speakerRepository,
+        private ConferenceRepository $conferenceRepository,
+        private DayTalksProvider $dayTalksProvider,
+        private MonthTalksProvider $monthTalksProvider,
     ) {
     }
 

@@ -20,12 +20,12 @@ use Sylius\ShowUi\Model\Layout\Template;
 use Twig\Environment;
 use Twig\Markup;
 
-final class TwigShowRenderer implements ShowRendererInterface
+final readonly class TwigShowRenderer implements ShowRendererInterface
 {
     public function __construct(
-        private readonly Environment $twig,
-        private readonly TemplateResolverInterface $templateResolver,
-        private readonly ValueAccessorInterface $valueAccessor,
+        private Environment $twig,
+        private TemplateResolverInterface $templateResolver,
+        private ValueAccessorInterface $valueAccessor,
     ) {
     }
 

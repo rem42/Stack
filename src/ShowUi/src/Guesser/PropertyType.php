@@ -28,20 +28,20 @@ use Symfony\Component\TypeInfo\TypeIdentifier;
  *
  * @internal
  */
-final class PropertyType
+final readonly class PropertyType
 {
     /**
      * @param string|null       $className            class of the property, when it holds a single object
      * @param class-string|null $collectionValueClass class of the items, when the property is a collection of objects
      */
     private function __construct(
-        public readonly bool $enum = false,
-        public readonly bool $collection = false,
-        public readonly ?string $className = null,
-        public readonly ?string $collectionValueClass = null,
-        public readonly bool $bool = false,
-        public readonly bool $number = false,
-        public readonly bool $string = false,
+        public bool $enum = false,
+        public bool $collection = false,
+        public ?string $className = null,
+        public ?string $collectionValueClass = null,
+        public bool $bool = false,
+        public bool $number = false,
+        public bool $string = false,
     ) {
     }
 

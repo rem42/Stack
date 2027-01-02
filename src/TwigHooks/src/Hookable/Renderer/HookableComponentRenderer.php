@@ -20,13 +20,13 @@ use Sylius\TwigHooks\Provider\Exception\InvalidExpressionException;
 use Sylius\TwigHooks\Provider\PropsProviderInterface;
 use Symfony\UX\TwigComponent\ComponentRendererInterface;
 
-final class HookableComponentRenderer implements SupportableHookableRendererInterface
+final readonly class HookableComponentRenderer implements SupportableHookableRendererInterface
 {
-    public const HOOKABLE_METADATA_PARAMETER = 'hookableMetadata';
+    public const string HOOKABLE_METADATA_PARAMETER = 'hookableMetadata';
 
     public function __construct(
-        private readonly PropsProviderInterface $propsProvider,
-        private readonly ComponentRendererInterface $componentRenderer,
+        private PropsProviderInterface $propsProvider,
+        private ComponentRendererInterface $componentRenderer,
     ) {
     }
 
@@ -39,7 +39,7 @@ final class HookableComponentRenderer implements SupportableHookableRendererInte
     {
         if (!$this->supports($hookable)) {
             throw new \InvalidArgumentException(
-                sprintf('Hookable must be the "%s", but "%s" given.', HookableComponent::class, get_class($hookable)),
+                sprintf('Hookable must be the "%s", but "%s" given.', HookableComponent::class, $hookable::class),
             );
         }
 

@@ -26,12 +26,12 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Webmozart\Assert\Assert;
 
-final class ExportGridToCsvResponder implements ResponderInterface
+final readonly class ExportGridToCsvResponder implements ResponderInterface
 {
     public function __construct(
         #[Autowire(service: 'sylius.grid.renderer')]
-        private readonly GridRendererInterface $gridRenderer,
-        private readonly TranslatorInterface $translator,
+        private GridRendererInterface $gridRenderer,
+        private TranslatorInterface $translator,
     ) {
     }
 

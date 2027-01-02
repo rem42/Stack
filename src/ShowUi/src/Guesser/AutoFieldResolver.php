@@ -20,11 +20,11 @@ use Sylius\ShowUi\Model\Field\CollectionField;
 use Sylius\ShowUi\Model\Field\StringField;
 use Symfony\Component\PropertyInfo\PropertyTypeExtractorInterface;
 
-final class AutoFieldResolver implements AutoFieldResolverInterface
+final readonly class AutoFieldResolver implements AutoFieldResolverInterface
 {
     public function __construct(
-        private readonly FieldGuesserInterface $guesser,
-        private readonly ?PropertyTypeExtractorInterface $typeExtractor = null,
+        private FieldGuesserInterface $guesser,
+        private ?PropertyTypeExtractorInterface $typeExtractor = null,
     ) {
     }
 

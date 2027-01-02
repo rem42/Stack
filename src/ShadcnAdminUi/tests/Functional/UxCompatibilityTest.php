@@ -23,7 +23,7 @@ final class UxCompatibilityTest extends KernelTestCase
 {
     use RendersTwigTrait;
 
-    private const DIALOG = '<twig:shadcn:Dialog id="%1$s"><twig:shadcn:Dialog:Content><twig:shadcn:Dialog:Title>T</twig:shadcn:Dialog:Title></twig:shadcn:Dialog:Content></twig:shadcn:Dialog>';
+    private const string DIALOG = '<twig:shadcn:Dialog id="%1$s"><twig:shadcn:Dialog:Content><twig:shadcn:Dialog:Title>T</twig:shadcn:Dialog:Title></twig:shadcn:Dialog:Content></twig:shadcn:Dialog>';
 
     public function testNestedInjectReadsTheProvidedValue(): void
     {

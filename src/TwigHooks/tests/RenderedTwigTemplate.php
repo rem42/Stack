@@ -15,7 +15,7 @@ namespace Tests\Sylius\TwigHooks;
 
 use Symfony\Component\DomCrawler\Crawler;
 
-final class RenderedTwigTemplate implements \Stringable
+final readonly class RenderedTwigTemplate implements \Stringable
 {
     public function __construct(private string $html)
     {

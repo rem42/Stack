@@ -19,7 +19,7 @@ use Sylius\TwigHooks\Hook\Metadata\HookMetadata;
 use Sylius\TwigHooks\Hookable\Metadata\HookableMetadata;
 use Sylius\TwigHooks\Hookable\Metadata\HookableMetadataFactoryInterface;
 
-final class RoutingHookableMetadataFactory implements HookableMetadataFactoryInterface
+final readonly class RoutingHookableMetadataFactory implements HookableMetadataFactoryInterface
 {
     public function __construct(
         private HookableMetadataFactoryInterface $hookableMetadataFactory,

@@ -13,13 +13,13 @@ declare(strict_types=1);
 
 namespace Sylius\ShowUi\Guesser;
 
-final class ChainFieldGuesser implements FieldGuesserInterface
+final readonly class ChainFieldGuesser implements FieldGuesserInterface
 {
     /**
      * @param iterable<FieldGuesserInterface> $guessers
      */
     public function __construct(
-        private readonly iterable $guessers,
+        private iterable $guessers,
     ) {
     }
 

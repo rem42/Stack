@@ -18,10 +18,10 @@ use Sylius\TwigHooks\Bag\ScalarDataBagInterface;
 use Sylius\TwigHooks\Hook\Metadata\HookMetadata;
 use Sylius\TwigHooks\Hook\Normalizer\Prefix\PrefixNormalizerInterface;
 
-final class HookableMetadataFactory implements HookableMetadataFactoryInterface
+final readonly class HookableMetadataFactory implements HookableMetadataFactoryInterface
 {
     public function __construct(
-        private readonly PrefixNormalizerInterface $prefixNormalizer,
+        private PrefixNormalizerInterface $prefixNormalizer,
     ) {
     }
 
@@ -31,7 +31,7 @@ final class HookableMetadataFactory implements HookableMetadataFactoryInterface
         ScalarDataBagInterface $configuration,
         array $prefixes = [],
     ): HookableMetadata {
-        $prefixes = array_map([$this->prefixNormalizer, 'normalize'], $prefixes);
+        $prefixes = array_map($this->prefixNormalizer->normalize(...), $prefixes);
 
         return new HookableMetadata($hookMetadata, $context, $configuration, $prefixes);
     }

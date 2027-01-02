@@ -27,7 +27,7 @@ final class CsrfProtectionExtension extends AbstractExtension
     public function getFunctions(): array
     {
         return [
-            new TwigFunction('sylius_admin_ui_csrf_protection_enabled', [$this, 'isCsrfProtectionEnabled']),
+            new TwigFunction('sylius_admin_ui_csrf_protection_enabled', $this->isCsrfProtectionEnabled(...)),
         ];
     }
 

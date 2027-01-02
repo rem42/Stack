@@ -29,12 +29,12 @@ use Twig\TwigFunction;
  */
 final class TemplatesCompilationTest extends TestCase
 {
-    private const TEMPLATES_DIR = __DIR__ . '/../../../templates';
+    private const string TEMPLATES_DIR = __DIR__ . '/../../../templates';
 
     /**
      * Templates of optional integrations, compiled only when the integration is installed.
      */
-    private const OPTIONAL_TEMPLATES = [
+    private const array OPTIONAL_TEMPLATES = [
         'bootstrap/layout/hook.html.twig', // sylius/twig-hooks
         'shadcn/layout/hook.html.twig', // sylius/twig-hooks
     ];

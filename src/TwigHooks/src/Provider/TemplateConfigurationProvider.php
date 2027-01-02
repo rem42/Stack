@@ -18,10 +18,10 @@ use Sylius\TwigHooks\Hookable\Metadata\HookableMetadata;
 use Sylius\TwigHooks\Provider\Exception\InvalidExpressionException;
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 
-final class TemplateConfigurationProvider implements TemplateConfigurationProviderInterface
+final readonly class TemplateConfigurationProvider implements TemplateConfigurationProviderInterface
 {
     public function __construct(
-        private readonly ExpressionLanguage $expressionLanguage,
+        private ExpressionLanguage $expressionLanguage,
     ) {
     }
 

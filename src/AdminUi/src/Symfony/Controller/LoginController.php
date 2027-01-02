@@ -21,7 +21,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use Twig\Environment;
 
-final class LoginController
+final readonly class LoginController
 {
     public function __construct(
         private AuthenticationUtils $authenticationUtils,

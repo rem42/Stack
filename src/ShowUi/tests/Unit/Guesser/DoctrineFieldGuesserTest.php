@@ -32,7 +32,7 @@ use Sylius\ShowUi\Model\Field\StringField;
  */
 final class DoctrineFieldGuesserTest extends TestCase
 {
-    private const FIELDS = [
+    private const array FIELDS = [
         'enabled' => 'boolean',
         'publishedAt' => 'date_immutable',
         'openingTime' => 'time',

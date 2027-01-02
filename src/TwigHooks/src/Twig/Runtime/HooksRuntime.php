@@ -23,15 +23,15 @@ use Twig\Error\RuntimeError;
 use Twig\Extension\RuntimeExtensionInterface;
 use Webmozart\Assert\Assert;
 
-final class HooksRuntime implements RuntimeExtensionInterface
+final readonly class HooksRuntime implements RuntimeExtensionInterface
 {
-    public const HOOKABLE_METADATA = 'hookable_metadata';
+    public const string HOOKABLE_METADATA = 'hookable_metadata';
 
     public function __construct(
-        private readonly HookRendererInterface $hookRenderer,
-        private readonly NameNormalizerInterface $nameNormalizer,
-        private readonly PrefixNormalizerInterface $prefixNormalizer,
-        private readonly bool $enableAutoprefixing,
+        private HookRendererInterface $hookRenderer,
+        private NameNormalizerInterface $nameNormalizer,
+        private PrefixNormalizerInterface $prefixNormalizer,
+        private bool $enableAutoprefixing,
     ) {
     }
 
@@ -91,7 +91,7 @@ final class HooksRuntime implements RuntimeExtensionInterface
         bool $only = false,
     ): string {
         $hookNames = is_string($hookNames) ? [$hookNames] : $hookNames;
-        $hookNames = array_map([$this->nameNormalizer, 'normalize'], $hookNames);
+        $hookNames = array_map($this->nameNormalizer->normalize(...), $hookNames);
 
         $hookableMetadata = $twigVars[self::HOOKABLE_METADATA] ?? null;
         Assert::nullOrIsInstanceOf($hookableMetadata, HookableMetadata::class);
@@ -133,7 +133,7 @@ final class HooksRuntime implements RuntimeExtensionInterface
             $prefixes = $hookContext['_prefixes'];
         }
 
-        $prefixes = array_map([$this->prefixNormalizer, 'normalize'], $prefixes);
+        $prefixes = array_map($this->prefixNormalizer->normalize(...), $prefixes);
 
         return $prefixes;
     }

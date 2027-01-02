@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\TwigHooks\Hook\Normalizer\Prefix;
 
-final class CompositePrefixNormalizer implements PrefixNormalizerInterface
+final readonly class CompositePrefixNormalizer implements PrefixNormalizerInterface
 {
     /** @var array<PrefixNormalizerInterface> */
-    private readonly array $prefixNormalizers;
+    private array $prefixNormalizers;
 
     /**
      * @param iterable<PrefixNormalizerInterface> $prefixNormalizers

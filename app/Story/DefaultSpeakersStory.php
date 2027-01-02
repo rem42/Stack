@@ -21,7 +21,7 @@ final class DefaultSpeakersStory extends Story
 {
     public function __construct(
         #[Autowire(value: '%kernel.project_dir%/tests/Resources/avatars/speakers')]
-        private string $avatarBaseDir,
+        private readonly string $avatarBaseDir,
     ) {
     }
 

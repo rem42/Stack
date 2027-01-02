@@ -68,7 +68,7 @@ final class Value
     /**
      * Schemes a link may use. Relative URLs (no scheme) are always allowed.
      */
-    public const SAFE_URL_SCHEMES = ['http', 'https', 'mailto', 'tel'];
+    public const array SAFE_URL_SCHEMES = ['http', 'https', 'mailto', 'tel'];
 
     /**
      * True for relative URLs and for the schemes of SAFE_URL_SCHEMES: anything else (javascript:, data:, vbscript:,

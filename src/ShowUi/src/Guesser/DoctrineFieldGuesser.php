@@ -27,10 +27,10 @@ use Sylius\ShowUi\Model\Field\StringField;
 /**
  * Guesses the field from the Doctrine mapping (associations, column types, enums).
  */
-final class DoctrineFieldGuesser implements FieldGuesserInterface
+final readonly class DoctrineFieldGuesser implements FieldGuesserInterface
 {
     public function __construct(
-        private readonly ?ManagerRegistry $registry,
+        private ?ManagerRegistry $registry,
     ) {
     }
 

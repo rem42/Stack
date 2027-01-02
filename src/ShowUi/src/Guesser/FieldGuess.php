@@ -21,24 +21,24 @@ use Sylius\ShowUi\Model\AbstractField;
  * @experimental The guessers of Show UI, of the default grid and of the default resource form may share a common
  *               contract: this API can change in a minor version until then.
  */
-final class FieldGuess
+final readonly class FieldGuess
 {
-    public const VERY_HIGH_CONFIDENCE = 3;
+    public const int VERY_HIGH_CONFIDENCE = 3;
 
-    public const HIGH_CONFIDENCE = 2;
+    public const int HIGH_CONFIDENCE = 2;
 
-    public const MEDIUM_CONFIDENCE = 1;
+    public const int MEDIUM_CONFIDENCE = 1;
 
-    public const LOW_CONFIDENCE = 0;
+    public const int LOW_CONFIDENCE = 0;
 
     /**
      * @param class-string<AbstractField> $fieldClass
      * @param array<string, mixed>        $options
      */
     public function __construct(
-        public readonly string $fieldClass,
-        public readonly array $options = [],
-        public readonly int $confidence = self::MEDIUM_CONFIDENCE,
+        public string $fieldClass,
+        public array $options = [],
+        public int $confidence = self::MEDIUM_CONFIDENCE,
     ) {
     }
 

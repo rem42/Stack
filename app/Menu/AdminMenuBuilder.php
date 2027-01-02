@@ -18,9 +18,9 @@ use Sylius\AdminUi\Knp\Menu\MenuBuilderInterface;
 use Symfony\Component\DependencyInjection\Attribute\AsDecorator;
 
 #[AsDecorator(decorates: 'sylius_admin_ui.knp.menu_builder')]
-final class AdminMenuBuilder implements MenuBuilderInterface
+final readonly class AdminMenuBuilder implements MenuBuilderInterface
 {
-    public function __construct(private readonly MenuBuilderInterface $menuBuilder)
+    public function __construct(private MenuBuilderInterface $menuBuilder)
     {
     }
 

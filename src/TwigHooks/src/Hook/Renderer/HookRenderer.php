@@ -23,15 +23,15 @@ use Sylius\TwigHooks\Provider\ConfigurationProviderInterface;
 use Sylius\TwigHooks\Provider\ContextProviderInterface;
 use Sylius\TwigHooks\Registry\HookablesRegistry;
 
-final class HookRenderer implements HookRendererInterface
+final readonly class HookRenderer implements HookRendererInterface
 {
     public function __construct(
-        private readonly HookablesRegistry $hookablesRegistry,
-        private readonly HookableRendererInterface $compositeHookableRenderer,
-        private readonly ContextProviderInterface $contextProvider,
-        private readonly ConfigurationProviderInterface $configurationProvider,
-        private readonly HookableMetadataFactoryInterface $hookableMetadataFactory,
-        private readonly HookableConditionCheckerInterface $hookableConditionChecker,
+        private HookablesRegistry $hookablesRegistry,
+        private HookableRendererInterface $compositeHookableRenderer,
+        private ContextProviderInterface $contextProvider,
+        private ConfigurationProviderInterface $configurationProvider,
+        private HookableMetadataFactoryInterface $hookableMetadataFactory,
+        private HookableConditionCheckerInterface $hookableConditionChecker,
     ) {
     }
 

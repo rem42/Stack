@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace Sylius\TwigHooks\Hook\Normalizer\Name;
 
-final class CompositeNameNormalizer implements NameNormalizerInterface
+final readonly class CompositeNameNormalizer implements NameNormalizerInterface
 {
     /** @var array<NameNormalizerInterface> */
-    private readonly array $nameNormalizers;
+    private array $nameNormalizers;
 
     /**
      * @param iterable<NameNormalizerInterface> $nameNormalizers

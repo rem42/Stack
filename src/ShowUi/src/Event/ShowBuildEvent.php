@@ -19,12 +19,12 @@ use Sylius\ShowUi\Builder\ShowBuilder;
  * Dispatched once a show definition has been built, before auto fields are resolved.
  * Listeners can add, remove, reorder or alter elements (e.g. from another bundle).
  */
-final class ShowBuildEvent
+final readonly class ShowBuildEvent
 {
     public function __construct(
-        private readonly string $name,
-        private readonly ShowBuilder $show,
-        private readonly object $resource,
+        private string $name,
+        private ShowBuilder $show,
+        private object $resource,
     ) {
     }
 

@@ -16,9 +16,9 @@ namespace Sylius\TwigHooks\Hook\Renderer\Debug;
 use Sylius\TwigHooks\Debug\DebugAwareRendererInterface;
 use Sylius\TwigHooks\Hook\Renderer\HookRendererInterface;
 
-final class HookDebugCommentRenderer implements HookRendererInterface, DebugAwareRendererInterface
+final readonly class HookDebugCommentRenderer implements HookRendererInterface, DebugAwareRendererInterface
 {
-    public function __construct(private readonly HookRendererInterface $innerRenderer)
+    public function __construct(private HookRendererInterface $innerRenderer)
     {
     }
 

@@ -17,9 +17,9 @@ use Symfony\Component\PropertyAccess\Exception\UnexpectedTypeException;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 
-final class ValueAccessor implements ValueAccessorInterface
+final readonly class ValueAccessor implements ValueAccessorInterface
 {
-    private readonly PropertyAccessorInterface $propertyAccessor;
+    private PropertyAccessorInterface $propertyAccessor;
 
     public function __construct(?PropertyAccessorInterface $propertyAccessor = null)
     {

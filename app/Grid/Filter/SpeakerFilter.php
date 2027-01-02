@@ -18,10 +18,10 @@ use Sylius\Component\Grid\Data\DataSourceInterface;
 use Sylius\Component\Grid\Filter\EntityFilter;
 use Sylius\Component\Grid\Filtering\ConfigurableFilterInterface;
 
-final class SpeakerFilter implements ConfigurableFilterInterface
+final readonly class SpeakerFilter implements ConfigurableFilterInterface
 {
     public function __construct(
-        private readonly EntityFilter $entityFilter,
+        private EntityFilter $entityFilter,
     ) {
     }
 

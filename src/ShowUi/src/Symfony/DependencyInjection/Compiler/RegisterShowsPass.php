@@ -24,9 +24,9 @@ use Symfony\Component\DependencyInjection\Reference;
  */
 final class RegisterShowsPass implements CompilerPassInterface
 {
-    public const SHOW_TAG = 'sylius_show_ui.show';
+    public const string SHOW_TAG = 'sylius_show_ui.show';
 
-    public const REGISTRY_ID = 'sylius_show_ui.registry';
+    public const string REGISTRY_ID = 'sylius_show_ui.registry';
 
     public function process(ContainerBuilder $container): void
     {

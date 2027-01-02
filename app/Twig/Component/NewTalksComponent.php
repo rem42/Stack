@@ -21,12 +21,12 @@ use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 #[AsTwigComponent(
     template: 'component/new_talks.html.twig',
 )]
-final class NewTalksComponent
+final readonly class NewTalksComponent
 {
-    private const NUMBER_OF_TALKS = 5;
+    private const int NUMBER_OF_TALKS = 5;
 
     public function __construct(
-        private readonly TalkRepository $talkRepository,
+        private TalkRepository $talkRepository,
     ) {
     }
 

@@ -24,8 +24,8 @@ class UserDropdownComponent
 {
     public function __construct(
         private readonly array $routing,
-        private TokenStorageInterface $tokenStorage,
-        private RouterInterface $router,
+        private readonly TokenStorageInterface $tokenStorage,
+        private readonly RouterInterface $router,
     ) {
     }
 

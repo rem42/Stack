@@ -17,7 +17,7 @@ use Sylius\TwigHooks\Hook\Renderer\HookRendererInterface;
 use Sylius\TwigHooks\Profiler\Profile;
 use Symfony\Component\Stopwatch\Stopwatch;
 
-final class HookProfilerRenderer implements HookRendererInterface
+final readonly class HookProfilerRenderer implements HookRendererInterface
 {
     public function __construct(
         private HookRendererInterface $innerRenderer,

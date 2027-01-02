@@ -20,12 +20,12 @@ use Sylius\ShowUi\Exception\ShowNotFoundException;
 use Sylius\ShowUi\Guesser\AutoFieldResolverInterface;
 use Sylius\ShowUi\Registry\ShowRegistryInterface;
 
-final class ShowFactory implements ShowFactoryInterface
+final readonly class ShowFactory implements ShowFactoryInterface
 {
     public function __construct(
-        private readonly ShowRegistryInterface $registry,
-        private readonly AutoFieldResolverInterface $autoFieldResolver,
-        private readonly ?EventDispatcherInterface $eventDispatcher = null,
+        private ShowRegistryInterface $registry,
+        private AutoFieldResolverInterface $autoFieldResolver,
+        private ?EventDispatcherInterface $eventDispatcher = null,
     ) {
     }
 

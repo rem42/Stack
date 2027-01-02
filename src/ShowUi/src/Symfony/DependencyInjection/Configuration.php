@@ -20,7 +20,7 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
 final class Configuration implements ConfigurationInterface
 {
     /** Templates every theme must provide, relative to its directory. */
-    public const TEMPLATES = [
+    public const array TEMPLATES = [
         // Field envelope
         'field_row' => 'field/_row.html.twig',
         'empty' => 'field/_empty.html.twig',
@@ -66,17 +66,17 @@ final class Configuration implements ConfigurationInterface
      * - bootstrap: Tabler markup of sylius/bootstrap-admin-ui;
      * - shadcn: Tailwind CSS markup of sylius/shadcn-admin-ui (palette, badge/dot components, admin--tabs controller).
      */
-    public const BUILTIN_THEMES = [
+    public const array BUILTIN_THEMES = [
         'bootstrap' => '@SyliusShowUi/bootstrap',
         'shadcn' => '@SyliusShowUi/shadcn',
     ];
 
     /** Default theme when "sylius_show_ui.theme" is not configured: the one matching the admin UI bundle installed. */
-    public const DEFAULT_THEME = 'bootstrap';
+    public const string DEFAULT_THEME = 'bootstrap';
 
-    public const DEFAULT_THEMES_BY_BUNDLE = ['SyliusShadcnAdminUiBundle' => 'shadcn'];
+    public const array DEFAULT_THEMES_BY_BUNDLE = ['SyliusShadcnAdminUiBundle' => 'shadcn'];
 
-    public const DEFAULT_TWIG_HOOK = 'sylius_admin.common.show.content';
+    public const string DEFAULT_TWIG_HOOK = 'sylius_admin.common.show.content';
 
     /**
      * @param string $directory template directory of the theme, e.g. "@SyliusShowUi/bootstrap"
